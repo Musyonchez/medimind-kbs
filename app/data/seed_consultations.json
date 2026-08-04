@@ -42,6 +42,12 @@
       "patient_age": 44,
       "symptoms": [],
       "final_diagnosis": null
+    },
+    {
+      "patient_name": "Hassan Ali",
+      "patient_age": 30,
+      "symptoms": ["fever", "headache", "myalgia", "nausea_vomiting"],
+      "final_diagnosis": null
     }
   ]
 }
