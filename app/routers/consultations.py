@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from fastapi import APIRouter, Request, Form
+from fastapi import APIRouter, Request, Form, HTTPException
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 
@@ -54,6 +54,9 @@ def submit_consultation(
     new_symptom_category: str = Form(""),
     new_symptom_category_other: str = Form(""),
 ):
+    if patient_age < 0:
+        raise HTTPException(status_code=422, detail="patient_age cannot be negative")
+
     results = forward_chain(set(symptoms))
     top = results[0]
     consultation = save_consultation(
