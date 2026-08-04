@@ -136,6 +136,8 @@ def approve_candidate(candidate_id: str, disease_id: str, weight: float) -> None
     candidate = next((c for c in candidates if c.id == candidate_id), None)
     if candidate is None:
         raise ValueError(f"No candidate symptom with id {candidate_id!r}")
+    if get_disease_by_id(disease_id) is None:
+        raise ValueError(f"No disease with id {disease_id!r} — refusing to link a rule to it")
 
     learned_symptoms = _read_json("learned_symptoms.json")
     already_known = candidate.id in {s.id for s in get_symptoms()}
