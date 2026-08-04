@@ -13,11 +13,17 @@
   </div>
 
   {% if results %}
-  <button type="button" id="speak-btn" onclick="speakResult()"
-          data-summary="Top suggestion: {{ results[0].disease_label }}. Confidence {{ (results[0].confidence * 100) | round | int }} percent, {% if results[0].band == 'strong' %}a strong match{% elif results[0].band == 'possible' %}a possible match{% else %}unlikely{% endif %}.{% if results[0].matched_symptoms %} Matched symptoms: {{ results[0].matched_symptoms | map('replace', '_', ' ') | join(', ') }}.{% endif %} Recommended tests: {{ results[0].recommended_tests | join(', ') }}."
-          class="shrink-0 text-sm font-medium bg-slate-800 hover:bg-slate-700 text-white px-3 py-2 rounded-md">
-    🔊 Read result aloud
-  </button>
+  <div class="shrink-0 flex items-center gap-2">
+    <button type="button" id="speak-btn" onclick="speakResult()"
+            data-summary="Top suggestion: {{ results[0].disease_label }}. Confidence {{ (results[0].confidence * 100) | round | int }} percent, {% if results[0].band == 'strong' %}a strong match{% elif results[0].band == 'possible' %}a possible match{% else %}unlikely{% endif %}.{% if results[0].matched_symptoms %} Matched symptoms: {{ results[0].matched_symptoms | map('replace', '_', ' ') | join(', ') }}.{% endif %} Recommended tests: {{ results[0].recommended_tests | join(', ') }}."
+            class="text-sm font-medium bg-slate-800 hover:bg-slate-700 text-white px-3 py-2 rounded-md">
+      🔊 Read result aloud
+    </button>
+    <button type="button" id="copy-btn" onclick="copySummary()"
+            class="text-sm font-medium bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 px-3 py-2 rounded-md">
+      📋 Copy summary
+    </button>
+  </div>
   {% endif %}
 </div>
 
@@ -146,6 +152,16 @@
 
     btn.disabled = false;
     btn.classList.remove('opacity-50', 'cursor-not-allowed');
+  }
+
+  function copySummary() {
+    const btn = document.getElementById('copy-btn');
+    const summary = document.getElementById('speak-btn').dataset.summary;
+    navigator.clipboard.writeText(summary).then(() => {
+      const original = btn.textContent;
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => { btn.textContent = original; }, 1500);
+    });
   }
 
   function speakResult() {
