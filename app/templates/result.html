@@ -34,7 +34,7 @@
       <h2 class="font-semibold text-slate-900">{{ r.disease_label }}</h2>
       <span id="conf-badge-{{ r.disease_id }}" class="text-xs font-medium px-2 py-1 rounded-full
         {% if r.band == 'strong' %} bg-green-100 text-green-700
-        {% elif r.band == 'possible' %} bg-amber-100 text-amber-700
+        {% elif r.band == 'possible' %} bg-amber-100 text-amber-800
         {% else %} bg-slate-100 text-slate-500 {% endif %}">
         {{ (r.confidence * 100) | round | int }}% &middot;
         {% if r.band == 'strong' %}Strong match
@@ -106,7 +106,7 @@
       return { bar: 'bg-green-500', badge: 'bg-green-100 text-green-700', label: 'Strong match' };
     }
     if (confidence >= 0.4) {
-      return { bar: 'bg-amber-500', badge: 'bg-amber-100 text-amber-700', label: 'Possible match' };
+      return { bar: 'bg-amber-500', badge: 'bg-amber-100 text-amber-800', label: 'Possible match' };
     }
     return { bar: 'bg-slate-300', badge: 'bg-slate-100 text-slate-500', label: 'Unlikely' };
   }
