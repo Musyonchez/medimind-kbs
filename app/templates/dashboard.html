@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · MediMind{% endblock %}
+{% block content %}
+
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-xl font-semibold text-slate-900">Recent Consultations</h1>
+</div>
+
+{% if consultations %}
+<div class="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
+  <table class="w-full text-sm text-left">
+    <thead class="bg-slate-100 text-slate-600 uppercase text-xs">
+      <tr>
+        <th class="px-4 py-3">Patient</th>
+        <th class="px-4 py-3">Age</th>
+        <th class="px-4 py-3">Top Suggestion</th>
+        <th class="px-4 py-3">Confidence</th>
+        <th class="px-4 py-3">Date</th>
+        <th class="px-4 py-3"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      {% for c in consultations %}
+      <tr class="hover:bg-slate-50">
+        <td class="px-4 py-3 font-medium text-slate-800">{{ c.patient_name }}</td>
+        <td class="px-4 py-3">{{ c.patient_age }}</td>
+        <td class="px-4 py-3">{{ c.top_disease_label }}</td>
+        <td class="px-4 py-3">{{ (c.top_confidence * 100) | round | int }}%</td>
+        <td class="px-4 py-3 text-slate-500">{{ c.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+        <td class="px-4 py-3">
+          <a href="/consultations/{{ c.id }}/result" class="text-blue-600 hover:underline">View</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="bg-white rounded-lg shadow-sm border border-slate-200 p-10 text-center">
+  <p class="text-slate-500 mb-4">No consultations yet.</p>
+  <a href="/consultations/new" class="inline-block bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-md text-sm">
+    Start new consultation
+  </a>
+</div>
+{% endif %}
+
+{% endblock %}
