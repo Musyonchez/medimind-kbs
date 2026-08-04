@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block title %}Result · MediMind{% endblock %}
+{% block content %}
+
+<div class="mb-6 flex items-start justify-between gap-4">
+  <div>
+    <h1 class="text-xl font-semibold text-slate-900">
+      {{ consultation.patient_name }} <span class="text-slate-400 font-normal">(age {{ consultation.patient_age }})</span>
+    </h1>
+    <p class="text-sm text-slate-500 mt-1">
+      Observed: {{ consultation.symptoms | map('replace', '_', ' ') | join(', ') }}
+    </p>
+  </div>
+
+  {% if results %}
+  <button type="button" id="speak-btn" onclick="speakResult()"
+          data-summary="Top suggestion: {{ results[0].disease_label }}. Confidence {{ (results[0].confidence * 100) | round | int }} percent, {% if results[0].band == 'strong' %}a strong match{% elif results[0].band == 'possible' %}a possible match{% else %}unlikely{% endif %}.{% if results[0].matched_symptoms %} Matched symptoms: {{ results[0].matched_symptoms | map('replace', '_', ' ') | join(', ') }}.{% endif %} Recommended tests: {{ results[0].recommended_tests | join(', ') }}."
+          class="shrink-0 text-sm font-medium bg-slate-800 hover:bg-slate-700 text-white px-3 py-2 rounded-md">
+    🔊 Read result aloud
+  </button>
+  {% endif %}
+</div>
+
+<div class="space-y-4">
+  {% for r in results %}
+  <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-5">
+    <div class="flex items-center justify-between mb-2">
+      <h2 class="font-semibold text-slate-900">{{ r.disease_label }}</h2>
+      <span id="conf-badge-{{ r.disease_id }}" class="text-xs font-medium px-2 py-1 rounded-full
+        {% if r.band == 'strong' %} bg-green-100 text-green-700
+        {% elif r.band == 'possible' %} bg-amber-100 text-amber-700
+        {% else %} bg-slate-100 text-slate-500 {% endif %}">
+        {{ (r.confidence * 100) | round | int }}% &middot;
+        {% if r.band == 'strong' %}Strong match
+        {% elif r.band == 'possible' %}Possible match
+        {% else %}Unlikely{% endif %}
+      </span>
+    </div>
+
+    <div class="w-full bg-slate-100 rounded-full h-2 mb-3">
+      <div id="bar-fill-{{ r.disease_id }}" class="h-2 rounded-full
+        {% if r.band == 'strong' %} bg-green-500
+        {% elif r.band == 'possible' %} bg-amber-500
+        {% else %} bg-slate-300 {% endif %}"
+        style="width: {{ (r.confidence * 100) | round | int }}%; transition: width 0.3s ease;"></div>
+    </div>
+
+    {% if r.matched_symptoms %}
+    <p class="text-sm text-slate-600 mb-2">
+      <span class="font-medium">Why:</span>
+      matched {{ r.matched_symptoms | map('replace', '_', ' ') | join(', ') }}
+      ({{ r.fired_rule_ids | join(', ') }})
+    </p>
+    {% else %}
+    <p class="text-sm text-slate-400 mb-2">No matching symptoms recorded.</p>
+    {% endif %}
+
+    <div class="flex items-center gap-3 mb-3">
+      <button type="button" id="replay-btn-{{ r.disease_id }}" onclick="replayReasoning('{{ r.disease_id }}')"
+              class="text-xs font-medium text-blue-600 hover:underline border border-blue-200 rounded-full px-3 py-1">
+        &#9654; Replay reasoning
+      </button>
+      <span id="replay-status-{{ r.disease_id }}" class="text-xs text-slate-500"></span>
+    </div>
+
+    <div class="text-sm text-slate-600 mb-3">
+      <span class="font-medium">Recommended tests:</span> {{ r.recommended_tests | join(', ') }}<br />
+      <span class="font-medium">Note:</span> {{ r.treatment_note }}
+    </div>
+
+    <a href="/consultations/{{ consultation.id }}/check/{{ r.disease_id }}"
+       class="text-sm text-blue-600 hover:underline">
+      Confirm / rule out {{ r.disease_label }} &rarr;
+    </a>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="bg-white rounded-lg shadow-sm border border-slate-200 p-5 mt-6">
+  <h2 class="text-sm font-semibold text-slate-600 uppercase mb-3">Doctor's Final Diagnosis</h2>
+  {% if consultation.doctor_final_diagnosis %}
+  <p class="text-sm text-slate-800">Recorded: <span class="font-medium">{{ consultation.doctor_final_diagnosis }}</span></p>
+  {% else %}
+  <form method="post" action="/consultations/{{ consultation.id }}/record-diagnosis" class="flex gap-2">
+    <input type="text" name="final_diagnosis" required placeholder="Enter your clinical decision"
+           class="flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+    <button type="submit" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-md text-sm">
+      Save
+    </button>
+  </form>
+  {% endif %}
+</div>
+
+<script id="reasoning-data" type="application/json">{{ reasoning_data_json | safe }}</script>
+<script>
+  const reasoningData = JSON.parse(document.getElementById('reasoning-data').textContent);
+
+  function bandStyleFor(confidence) {
+    if (confidence >= 0.7) {
+      return { bar: 'bg-green-500', badge: 'bg-green-100 text-green-700', label: 'Strong match' };
+    }
+    if (confidence >= 0.4) {
+      return { bar: 'bg-amber-500', badge: 'bg-amber-100 text-amber-700', label: 'Possible match' };
+    }
+    return { bar: 'bg-slate-300', badge: 'bg-slate-100 text-slate-500', label: 'Unlikely' };
+  }
+
+  function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  async function replayReasoning(diseaseId) {
+    const data = reasoningData.diseases[diseaseId];
+    const statusEl = document.getElementById('replay-status-' + diseaseId);
+    const barEl = document.getElementById('bar-fill-' + diseaseId);
+    const badgeEl = document.getElementById('conf-badge-' + diseaseId);
+    const btn = document.getElementById('replay-btn-' + diseaseId);
+
+    btn.disabled = true;
+    btn.classList.add('opacity-50', 'cursor-not-allowed');
+    barEl.style.width = '0%';
+
+    if (data.trace.length === 0) {
+      statusEl.textContent = 'No symptoms matched for this disease — nothing to replay.';
+    }
+
+    let runningScore = 0;
+    for (const step of data.trace) {
+      runningScore += step.weight;
+      const pct = data.max_score ? Math.round((runningScore / data.max_score) * 100) : 0;
+      const label = reasoningData.symptom_labels[step.symptom] || step.symptom;
+      statusEl.textContent = step.rule_id + ': "' + label + '" matched (+' + step.weight.toFixed(2) + ') → running ' + pct + '%';
+      barEl.style.width = pct + '%';
+      await sleep(700);
+    }
+
+    const finalPct = Math.round(data.confidence * 100);
+    const style = bandStyleFor(data.confidence);
+    barEl.style.width = finalPct + '%';
+    barEl.className = 'h-2 rounded-full ' + style.bar;
+    badgeEl.className = 'text-xs font-medium px-2 py-1 rounded-full ' + style.badge;
+    badgeEl.textContent = finalPct + '% · ' + style.label;
+    statusEl.textContent = data.trace.length
+      ? 'Done — final confidence ' + finalPct + '%.'
+      : '';
+
+    btn.disabled = false;
+    btn.classList.remove('opacity-50', 'cursor-not-allowed');
+  }
+
+  function speakResult() {
+    if (!('speechSynthesis' in window)) {
+      alert('Text-to-speech is not supported in this browser.');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const btn = document.getElementById('speak-btn');
+    const utterance = new SpeechSynthesisUtterance(btn.dataset.summary);
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+  }
+</script>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Confirm {{ disease.label }} · MediMind{% endblock %}
+{% block content %}
+
+<h1 class="text-xl font-semibold text-slate-900 mb-1">
+  Confirm / rule out: {{ disease.label }}
+</h1>
+<p class="text-sm text-slate-500 mb-6">
+  Patient: {{ consultation.patient_name }} &middot; Backward-chaining goal check
+</p>
+
+<div class="bg-white rounded-lg shadow-sm border border-slate-200 p-5">
+
+  {% if result.status == "NEEDS_INPUT" %}
+  <p class="text-sm text-slate-600 mb-4">
+    Not enough evidence yet. Does the patient have:
+    <span class="font-semibold">{{ ask_symptom.label }}</span>?
+  </p>
+  <form method="post" action="/consultations/{{ consultation.id }}/check/{{ disease.id }}" class="flex gap-3">
+    <input type="hidden" name="symptom_id" value="{{ ask_symptom.id }}" />
+    <input type="hidden" name="known_json" value="{{ known_json }}" />
+    <button type="submit" name="present" value="true"
+            class="bg-green-600 hover:bg-green-500 text-white px-4 py-2 rounded-md text-sm">Yes</button>
+    <button type="submit" name="present" value="false"
+            class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-4 py-2 rounded-md text-sm">No</button>
+  </form>
+
+  {% elif result.status == "SUPPORTED" %}
+  <div class="text-green-700 bg-green-50 border border-green-200 rounded-md p-4">
+    <p class="font-semibold">Evidence supports {{ disease.label }}</p>
+    <p class="text-sm mt-1">Confidence: {{ (result.confidence * 100) | round | int }}%</p>
+  </div>
+
+  {% else %}
+  <div class="text-slate-700 bg-slate-50 border border-slate-200 rounded-md p-4">
+    <p class="font-semibold">Evidence does not support {{ disease.label }}</p>
+    <p class="text-sm mt-1">Confidence: {{ (result.confidence * 100) | round | int }}%</p>
+  </div>
+  {% endif %}
+
+  <a href="/consultations/{{ consultation.id }}/result" class="inline-block mt-4 text-sm text-blue-600 hover:underline">
+    &larr; Back to full results
+  </a>
+</div>
+
+{% endblock %}
