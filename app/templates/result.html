@@ -13,11 +13,17 @@
   </div>
 
   {% if results %}
-  <button type="button" id="speak-btn" onclick="speakResult()"
-          data-summary="Top suggestion: {{ results[0].disease_label }}. Confidence {{ (results[0].confidence * 100) | round | int }} percent, {% if results[0].band == 'strong' %}a strong match{% elif results[0].band == 'possible' %}a possible match{% else %}unlikely{% endif %}.{% if results[0].matched_symptoms %} Matched symptoms: {{ results[0].matched_symptoms | map('replace', '_', ' ') | join(', ') }}.{% endif %} Recommended tests: {{ results[0].recommended_tests | join(', ') }}."
-          class="shrink-0 text-sm font-medium bg-slate-800 hover:bg-slate-700 text-white px-3 py-2 rounded-md">
-    🔊 Read result aloud
-  </button>
+  <div class="shrink-0 flex items-center gap-2">
+    <button type="button" id="speak-btn" onclick="speakResult()"
+            data-summary="Top suggestion: {{ results[0].disease_label }}. Confidence {{ (results[0].confidence * 100) | round | int }} percent, {% if results[0].band == 'strong' %}a strong match{% elif results[0].band == 'possible' %}a possible match{% else %}unlikely{% endif %}.{% if results[0].matched_symptoms %} Matched symptoms: {{ results[0].matched_symptoms | map('replace', '_', ' ') | join(', ') }}.{% endif %} Recommended tests: {{ results[0].recommended_tests | join(', ') }}."
+            class="text-sm font-medium bg-slate-800 hover:bg-slate-700 text-white px-3 py-2 rounded-md">
+      🔊 Read result aloud
+    </button>
+    <button type="button" id="copy-btn" onclick="copySummary()"
+            class="text-sm font-medium bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 px-3 py-2 rounded-md">
+      📋 Copy summary
+    </button>
+  </div>
   {% endif %}
 </div>
 
@@ -28,7 +34,7 @@
       <h2 class="font-semibold text-slate-900">{{ r.disease_label }}</h2>
       <span id="conf-badge-{{ r.disease_id }}" class="text-xs font-medium px-2 py-1 rounded-full
         {% if r.band == 'strong' %} bg-green-100 text-green-700
-        {% elif r.band == 'possible' %} bg-amber-100 text-amber-700
+        {% elif r.band == 'possible' %} bg-amber-100 text-amber-800
         {% else %} bg-slate-100 text-slate-500 {% endif %}">
         {{ (r.confidence * 100) | round | int }}% &middot;
         {% if r.band == 'strong' %}Strong match
@@ -57,6 +63,7 @@
 
     <div class="flex items-center gap-3 mb-3">
       <button type="button" id="replay-btn-{{ r.disease_id }}" onclick="replayReasoning('{{ r.disease_id }}')"
+              title="Step through the exact rule matches and weights that produced this score"
               class="text-xs font-medium text-blue-600 hover:underline border border-blue-200 rounded-full px-3 py-1">
         &#9654; Replay reasoning
       </button>
@@ -100,7 +107,7 @@
       return { bar: 'bg-green-500', badge: 'bg-green-100 text-green-700', label: 'Strong match' };
     }
     if (confidence >= 0.4) {
-      return { bar: 'bg-amber-500', badge: 'bg-amber-100 text-amber-700', label: 'Possible match' };
+      return { bar: 'bg-amber-500', badge: 'bg-amber-100 text-amber-800', label: 'Possible match' };
     }
     return { bar: 'bg-slate-300', badge: 'bg-slate-100 text-slate-500', label: 'Unlikely' };
   }
@@ -146,6 +153,16 @@
 
     btn.disabled = false;
     btn.classList.remove('opacity-50', 'cursor-not-allowed');
+  }
+
+  function copySummary() {
+    const btn = document.getElementById('copy-btn');
+    const summary = document.getElementById('speak-btn').dataset.summary;
+    navigator.clipboard.writeText(summary).then(() => {
+      const original = btn.textContent;
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => { btn.textContent = original; }, 1500);
+    });
   }
 
   function speakResult() {
