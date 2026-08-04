@@ -60,6 +60,9 @@ def forward_chain(observed_symptoms: set[str]) -> list[DiagnosisResult]:
             )
         )
 
+    # Python's sort is stable, so diseases tied on confidence keep their
+    # relative order from get_diseases() (i.e. their declaration order in
+    # diseases.json) rather than being reordered arbitrarily.
     return sorted(results, key=lambda r: r.confidence, reverse=True)
 
 
