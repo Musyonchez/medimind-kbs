@@ -1,0 +1,33 @@
+{
+  "rules": [
+    { "id": "R1",  "symptom": "fever",                   "disease": "malaria",   "weight": 0.5 },
+    { "id": "R2",  "symptom": "chills",                  "disease": "malaria",   "weight": 0.7 },
+    { "id": "R3",  "symptom": "sweating_cyclic",         "disease": "malaria",   "weight": 0.9 },
+    { "id": "R4",  "symptom": "headache",                "disease": "malaria",   "weight": 0.4 },
+    { "id": "R5",  "symptom": "nausea_vomiting",         "disease": "malaria",   "weight": 0.3 },
+
+    { "id": "R6",  "symptom": "fever",                   "disease": "typhoid",   "weight": 0.5 },
+    { "id": "R7",  "symptom": "abdominal_pain",          "disease": "typhoid",   "weight": 0.6 },
+    { "id": "R8",  "symptom": "rose_spots",              "disease": "typhoid",   "weight": 0.95 },
+    { "id": "R9",  "symptom": "constipation",            "disease": "typhoid",   "weight": 0.5 },
+    { "id": "R10", "symptom": "fatigue",                 "disease": "typhoid",   "weight": 0.3 },
+
+    { "id": "R11", "symptom": "fever",                   "disease": "flu",       "weight": 0.4 },
+    { "id": "R12", "symptom": "myalgia",                 "disease": "flu",       "weight": 0.7 },
+    { "id": "R13", "symptom": "sore_throat",             "disease": "flu",       "weight": 0.5 },
+    { "id": "R14", "symptom": "coryza",                  "disease": "flu",       "weight": 0.6 },
+    { "id": "R15", "symptom": "fatigue",                 "disease": "flu",       "weight": 0.4 },
+
+    { "id": "R16", "symptom": "fever",                   "disease": "covid19",   "weight": 0.4 },
+    { "id": "R17", "symptom": "loss_smell_taste",        "disease": "covid19",   "weight": 0.9 },
+    { "id": "R18", "symptom": "cough_dry",               "disease": "covid19",   "weight": 0.6 },
+    { "id": "R19", "symptom": "sob",                     "disease": "covid19",   "weight": 0.6 },
+    { "id": "R20", "symptom": "sore_throat",             "disease": "covid19",   "weight": 0.3 },
+
+    { "id": "R21", "symptom": "fever",                   "disease": "pneumonia", "weight": 0.5 },
+    { "id": "R22", "symptom": "cough_productive",        "disease": "pneumonia", "weight": 0.7 },
+    { "id": "R23", "symptom": "chest_pain",              "disease": "pneumonia", "weight": 0.6 },
+    { "id": "R24", "symptom": "sob",                     "disease": "pneumonia", "weight": 0.6 },
+    { "id": "R25", "symptom": "crackles_on_auscultation","disease": "pneumonia", "weight": 0.9 }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "diseases": [
+    {
+      "id": "malaria",
+      "label": "Malaria",
+      "recommended_tests": ["Rapid Diagnostic Test (RDT)", "Blood smear microscopy"],
+      "treatment_note": "Confirm with RDT/microscopy before starting ACT therapy."
+    },
+    {
+      "id": "typhoid",
+      "label": "Typhoid Fever",
+      "recommended_tests": ["Widal test", "Blood culture"],
+      "treatment_note": "Confirm with culture before antibiotics; consider Salmonella typhi coverage."
+    },
+    {
+      "id": "flu",
+      "label": "Influenza",
+      "recommended_tests": ["Rapid influenza antigen test"],
+      "treatment_note": "Supportive care; antivirals if within 48h of onset and high risk."
+    },
+    {
+      "id": "covid19",
+      "label": "COVID-19",
+      "recommended_tests": ["RT-PCR", "Rapid antigen test"],
+      "treatment_note": "Isolate pending result; assess for hypoxia."
+    },
+    {
+      "id": "pneumonia",
+      "label": "Pneumonia",
+      "recommended_tests": ["Chest X-ray", "Sputum culture", "Pulse oximetry"],
+      "treatment_note": "Assess severity (e.g. CURB-65) before deciding outpatient vs. admission."
+    }
+  ]
+}

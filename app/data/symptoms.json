@@ -1,0 +1,24 @@
+{
+  "symptoms": [
+    { "id": "fever", "label": "Fever (>38°C)", "category": "general" },
+    { "id": "chills", "label": "Chills / rigors", "category": "general" },
+    { "id": "headache", "label": "Headache", "category": "general" },
+    { "id": "cough_dry", "label": "Dry cough", "category": "respiratory" },
+    { "id": "cough_productive", "label": "Productive cough (sputum)", "category": "respiratory" },
+    { "id": "sob", "label": "Shortness of breath", "category": "respiratory" },
+    { "id": "chest_pain", "label": "Pleuritic chest pain", "category": "respiratory" },
+    { "id": "sore_throat", "label": "Sore throat", "category": "respiratory" },
+    { "id": "loss_smell_taste", "label": "Loss of smell/taste", "category": "respiratory" },
+    { "id": "myalgia", "label": "Muscle/joint pain", "category": "general" },
+    { "id": "fatigue", "label": "Fatigue / malaise", "category": "general" },
+    { "id": "nausea_vomiting", "label": "Nausea or vomiting", "category": "gi" },
+    { "id": "abdominal_pain", "label": "Abdominal pain", "category": "gi" },
+    { "id": "diarrhea", "label": "Diarrhea", "category": "gi" },
+    { "id": "constipation", "label": "Constipation", "category": "gi" },
+    { "id": "rose_spots", "label": "Rose-colored abdominal spots", "category": "gi" },
+    { "id": "sweating_night", "label": "Night sweats / drenching sweats", "category": "general" },
+    { "id": "sweating_cyclic", "label": "Cyclic fever pattern (48-72h)", "category": "general" },
+    { "id": "coryza", "label": "Runny/blocked nose", "category": "respiratory" },
+    { "id": "crackles_on_auscultation", "label": "Crackles on chest auscultation", "category": "exam_finding" }
+  ]
+}

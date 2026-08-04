@@ -1,0 +1,47 @@
+{
+  "_comment": "Demo consultations reloaded on every app startup. See docs/06-seed-data.md before editing. symptom ids must match app/data/symptoms.json; disease_id/confidence are computed automatically by the inference engine at seed time, not hardcoded here.",
+  "consultations": [
+    {
+      "patient_name": "Amina Yusuf",
+      "patient_age": 29,
+      "symptoms": ["chills", "sweating_cyclic", "headache", "fever"],
+      "final_diagnosis": "Malaria confirmed via RDT"
+    },
+    {
+      "patient_name": "Brian Otieno",
+      "patient_age": 41,
+      "symptoms": ["fever", "rose_spots", "abdominal_pain", "constipation"],
+      "final_diagnosis": null
+    },
+    {
+      "patient_name": "Cynthia Wanjiru",
+      "patient_age": 22,
+      "symptoms": ["fever", "myalgia", "sore_throat", "coryza"],
+      "final_diagnosis": "Influenza - supportive care advised"
+    },
+    {
+      "patient_name": "David Mwangi",
+      "patient_age": 35,
+      "symptoms": ["loss_smell_taste", "cough_dry", "sob", "fever"],
+      "final_diagnosis": null
+    },
+    {
+      "patient_name": "Esther Nyambura",
+      "patient_age": 58,
+      "symptoms": ["crackles_on_auscultation", "cough_productive", "chest_pain", "sob"],
+      "final_diagnosis": "Pneumonia confirmed via chest X-ray, admitted for IV antibiotics"
+    },
+    {
+      "patient_name": "Felix Kiptoo",
+      "patient_age": 26,
+      "symptoms": ["fever", "fatigue"],
+      "final_diagnosis": null
+    },
+    {
+      "patient_name": "Grace Achieng",
+      "patient_age": 44,
+      "symptoms": [],
+      "final_diagnosis": null
+    }
+  ]
+}
