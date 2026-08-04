@@ -39,3 +39,16 @@ def test_ambiguous_overlap_gives_low_confidence():
 def test_no_symptoms_gives_zero_confidence():
     results = forward_chain(set())
     assert all(r.confidence == 0.0 for r in results)
+
+
+def test_tie_breaks_by_diseases_json_declaration_order():
+    # "fever" alone ties malaria and typhoid at 0.18 confidence (and flu
+    # with pneumonia at 0.15) — locks in that Python's stable sort keeps
+    # them in diseases.json's declared order rather than reordering ties
+    # arbitrarily (see the comment in forward_chain).
+    results = forward_chain({"fever"})
+    by_id = {r.disease_id: r.confidence for r in results}
+    assert by_id["malaria"] == by_id["typhoid"]
+
+    order = [r.disease_id for r in results]
+    assert order.index("malaria") < order.index("typhoid")

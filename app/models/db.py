@@ -66,6 +66,20 @@ def list_recent_consultations(limit: int = 20) -> list[Consultation]:
         return list(session.exec(statement))
 
 
+def list_consultations_by_disease(disease_id: str, limit: int = 20) -> list[Consultation]:
+    """Consultations whose top diagnosis was `disease_id`, most recent
+    first. A small building block for a future "cases of X" view — see
+    `03-roy-inference-engine-and-backend.md`'s suggested-commits list."""
+    with get_session() as session:
+        statement = (
+            select(Consultation)
+            .where(Consultation.top_disease_id == disease_id)
+            .order_by(Consultation.created_at.desc())
+            .limit(limit)
+        )
+        return list(session.exec(statement))
+
+
 def record_final_diagnosis(consultation_id: int, diagnosis: str) -> None:
     with get_session() as session:
         consultation = session.get(Consultation, consultation_id)

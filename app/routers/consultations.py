@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from fastapi import APIRouter, Request, Form
+from fastapi import APIRouter, Request, Form, HTTPException
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 
@@ -9,6 +9,7 @@ from app.models.db import (
     save_consultation,
     get_consultation,
     list_recent_consultations,
+    list_consultations_by_disease,
     record_final_diagnosis,
 )
 from app.services.inference_engine import forward_chain, backward_chain
@@ -54,6 +55,9 @@ def submit_consultation(
     new_symptom_category: str = Form(""),
     new_symptom_category_other: str = Form(""),
 ):
+    if patient_age < 0:
+        raise HTTPException(status_code=422, detail="patient_age cannot be negative")
+
     results = forward_chain(set(symptoms))
     top = results[0]
     consultation = save_consultation(
@@ -112,6 +116,23 @@ def view_result(request: Request, consultation_id: int):
             "reasoning_data_json": json.dumps(reasoning_data),
         },
     )
+
+
+@router.get("/consultations/by-disease/{disease_id}")
+def consultations_by_disease(disease_id: str):
+    """JSON list of consultations whose top diagnosis was `disease_id` —
+    a building block for a future "cases of X" view, not a full page
+    (that's a frontend concern)."""
+    consultations = list_consultations_by_disease(disease_id)
+    return [
+        {
+            "id": c.id,
+            "patient_name": c.patient_name,
+            "top_confidence": c.top_confidence,
+            "created_at": c.created_at.isoformat(),
+        }
+        for c in consultations
+    ]
 
 
 @router.post("/consultations/{consultation_id}/record-diagnosis")
