@@ -6,6 +6,13 @@ Candidate symptoms captured via the consultation form (see
 knowledge_base.propose_symptom) are listed here for a reviewer to link to a
 disease with a weight, which promotes them straight into the live
 knowledge base (symptoms.json / rules.json) with no restart required.
+
+Known scope limitation: none of these /admin routes are behind
+authentication. That's a deliberate, documented trade-off for a course
+demo (anyone with the URL can approve/reject candidates), not an
+oversight — flagging it explicitly here for anyone extending this project
+beyond the assignment, since it would need a real auth guard before any
+production-adjacent use.
 """
 from pathlib import Path
 
