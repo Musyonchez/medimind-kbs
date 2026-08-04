@@ -11,6 +11,7 @@
     { "id": "R8",  "symptom": "rose_spots",              "disease": "typhoid",   "weight": 0.95 },
     { "id": "R9",  "symptom": "constipation",            "disease": "typhoid",   "weight": 0.5 },
     { "id": "R10", "symptom": "fatigue",                 "disease": "typhoid",   "weight": 0.3 },
+    { "id": "R30", "symptom": "jaundice",                "disease": "typhoid",   "weight": 0.35 },
 
     { "id": "R11", "symptom": "fever",                   "disease": "flu",       "weight": 0.4 },
     { "id": "R12", "symptom": "myalgia",                 "disease": "flu",       "weight": 0.7 },
@@ -33,6 +34,7 @@
     { "id": "R26", "symptom": "fever",                   "disease": "dengue",    "weight": 0.5 },
     { "id": "R27", "symptom": "headache",                "disease": "dengue",    "weight": 0.5 },
     { "id": "R28", "symptom": "myalgia",                 "disease": "dengue",    "weight": 0.8 },
-    { "id": "R29", "symptom": "nausea_vomiting",         "disease": "dengue",    "weight": 0.4 }
+    { "id": "R29", "symptom": "nausea_vomiting",         "disease": "dengue",    "weight": 0.4 },
+    { "id": "R31", "symptom": "jaundice",                "disease": "dengue",    "weight": 0.3 }
   ]
 }

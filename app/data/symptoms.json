@@ -19,6 +19,7 @@
     { "id": "sweating_night", "label": "Night sweats / drenching sweats", "category": "general" },
     { "id": "sweating_cyclic", "label": "Cyclic fever pattern (48-72h)", "category": "general" },
     { "id": "coryza", "label": "Runny/blocked nose", "category": "respiratory" },
-    { "id": "crackles_on_auscultation", "label": "Crackles on chest auscultation", "category": "exam_finding" }
+    { "id": "crackles_on_auscultation", "label": "Crackles on chest auscultation", "category": "exam_finding" },
+    { "id": "jaundice", "label": "Jaundice (yellowing of skin/eyes)", "category": "exam_finding" }
   ]
 }
