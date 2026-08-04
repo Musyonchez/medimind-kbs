@@ -16,7 +16,12 @@ Two acquisition methods:
    available clinical references (WHO fact sheets, CDC symptom guides) for
    each of the five diseases, cross-checked to distinguish high-signal
    (discriminating) symptoms from low-signal (common) ones, then reviewed by
-   a second group member.
+   a second group member. References used per disease:
+   - **Malaria** — WHO, [Malaria fact sheet](https://www.who.int/news-room/fact-sheets/detail/malaria)
+   - **Typhoid Fever** — CDC, [Typhoid Fever: Symptoms](https://www.cdc.gov/typhoid-fever/signs-symptoms/index.html)
+   - **Influenza** — CDC, [Flu Symptoms & Complications](https://www.cdc.gov/flu/symptoms/index.html)
+   - **COVID-19** — CDC, [Symptoms of COVID-19](https://www.cdc.gov/covid/signs-symptoms/index.html)
+   - **Pneumonia** — WHO, [Pneumonia fact sheet](https://www.who.int/news-room/fact-sheets/detail/pneumonia)
 2. **Interview/elicitation** — while running a consultation, a doctor can
    propose a symptom that isn't in the knowledge base yet (New Consultation
    → "Symptom not listed?"). It's queued as a candidate and reviewed on the
