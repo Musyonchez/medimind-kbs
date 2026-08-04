@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Knowledge Acquisition · MediMind{% endblock %}
+{% block content %}
+
+<h1 class="text-xl font-semibold text-slate-900 mb-2">Knowledge Acquisition</h1>
+<p class="text-sm text-slate-500 mb-6">
+  Symptoms proposed by clinicians during consultations, awaiting review before
+  being promoted into the live knowledge base.
+</p>
+
+{% if not candidates %}
+<div class="bg-white rounded-lg shadow-sm border border-slate-200 p-5 text-sm text-slate-500">
+  No pending candidate symptoms. Propose one from the
+  <a href="/consultations/new" class="underline">new consultation</a> form.
+</div>
+{% endif %}
+
+<div class="space-y-4">
+  {% for candidate in candidates %}
+  <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-5">
+    <div class="flex items-center justify-between mb-3">
+      <div>
+        <span class="font-medium text-slate-900">{{ candidate.label }}</span>
+        <span class="text-xs text-slate-400 ml-2">id: {{ candidate.id }}</span>
+      </div>
+      <span class="text-xs text-slate-500">category: {{ candidate.category }}</span>
+    </div>
+
+    {% if candidate.source_consultation_id %}
+    <p class="text-xs text-slate-400 mb-3">
+      Proposed from
+      <a href="/consultations/{{ candidate.source_consultation_id }}/result" class="underline">
+        consultation #{{ candidate.source_consultation_id }}
+      </a>
+    </p>
+    {% endif %}
+
+    <form method="post" action="/admin/acquisition/{{ candidate.id }}/approve"
+          class="flex flex-wrap items-end gap-3">
+      <div>
+        <label class="block text-xs text-slate-500 mb-1">Link to disease</label>
+        <select name="disease_id" required
+                class="rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          {% for disease in diseases %}
+          <option value="{{ disease.id }}">{{ disease.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-500 mb-1">Weight (0.0-1.0)</label>
+        <input type="number" name="weight" step="0.05" min="0" max="1" value="0.5" required
+               class="w-28 rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+      <button type="submit"
+              class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-md text-sm font-medium">
+        Approve &amp; promote
+      </button>
+    </form>
+
+    <form method="post" action="/admin/acquisition/{{ candidate.id }}/reject" class="mt-2">
+      <button type="submit" class="text-xs text-slate-400 hover:text-red-500 underline">
+        Reject
+      </button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

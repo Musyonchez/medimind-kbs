@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}MediMind{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg transform='translate(76,68)' stroke='%23cbd5e1' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='14' y1='2' x2='14' y2='42'/%3E%3Cline x1='6' y1='7' x2='22' y2='7'/%3E%3Cpath d='M2,16 C7,12 11,20 16,16 C21,12 25,20 30,16'/%3E%3Cpath d='M2,26 C7,22 11,30 16,26 C21,22 25,30 30,26'/%3E%3Cpath d='M2,36 C7,32 11,40 16,36 C21,32 25,40 30,36'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-attachment: fixed;
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <header class="bg-slate-900 text-white">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="/" class="font-semibold tracking-tight text-lg">MediMind</a>
+      <div class="flex items-center gap-3">
+        <a href="/admin/data" class="text-sm font-medium bg-slate-700 text-slate-100 hover:bg-slate-600 px-3 py-1.5 rounded-md">
+          Data
+        </a>
+        <a href="/admin/acquisition" class="text-sm font-medium bg-emerald-100 text-emerald-800 hover:bg-emerald-200 px-3 py-1.5 rounded-md">
+          Knowledge Acquisition
+        </a>
+        <a href="/consultations/new" class="text-sm bg-blue-600 hover:bg-blue-500 px-3 py-1.5 rounded-md">
+          + New Consultation
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-amber-100 text-amber-900 text-sm text-center py-2 px-4 border-b border-amber-200">
+    Decision-support tool for licensed clinicians only. Not a substitute for clinical judgment or a validated diagnostic device.
+  </div>
+
+  <main class="flex-1 max-w-5xl mx-auto w-full px-4 py-8">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="text-center text-xs text-slate-400 py-6">
+    MediMind &mdash; APT 3020B Knowledge-Based Systems group project
+  </footer>
+</body>
+</html>
