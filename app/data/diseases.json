@@ -29,6 +29,12 @@
       "label": "Pneumonia",
       "recommended_tests": ["Chest X-ray", "Sputum culture", "Pulse oximetry"],
       "treatment_note": "Assess severity (e.g. CURB-65) before deciding outpatient vs. admission."
+    },
+    {
+      "id": "dengue",
+      "label": "Dengue Fever",
+      "recommended_tests": ["NS1 antigen test", "Dengue IgM/IgG serology", "Full blood count (platelet count)"],
+      "treatment_note": "Supportive care with fluid management; monitor platelet count and watch for warning signs of severe dengue."
     }
   ]
 }
