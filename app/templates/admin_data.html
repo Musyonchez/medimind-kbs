@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Knowledge Base Data · MediMind{% endblock %}
+{% block content %}
+
+<h1 class="text-xl font-semibold text-slate-900 mb-2">Knowledge Base Data</h1>
+<p class="text-sm text-slate-500 mb-6">
+  A live, read-only view of everything in <code class="bg-slate-100 px-1 rounded">app/data/</code>
+  and the case history — reloaded fresh on every visit. Anything promoted on the
+  <a href="/admin/acquisition" class="underline">Knowledge Acquisition</a> page
+  {% if pending_count %}({{ pending_count }} pending review){% endif %}
+  or entered as a new consultation shows up here immediately for the rest of
+  this session — cases and promoted symptoms/rules both reset the next time
+  the app restarts.
+</p>
+
+<div class="space-y-6">
+
+  <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-5">
+    <h2 class="text-sm font-semibold text-slate-600 uppercase mb-3">
+      Symptoms <span class="normal-case text-slate-400 font-normal">({{ symptoms|length }})</span>
+    </h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left text-xs text-slate-400 uppercase border-b border-slate-200">
+            <th class="py-1.5 pr-4">id</th>
+            <th class="py-1.5 pr-4">label</th>
+            <th class="py-1.5">category</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in symptoms %}
+          <tr class="border-b border-slate-100 last:border-0">
+            <td class="py-1.5 pr-4 font-mono text-xs text-slate-500">{{ s.id }}</td>
+            <td class="py-1.5 pr-4">{{ s.label }}</td>
+            <td class="py-1.5 text-slate-500">{{ s.category }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-5">
+    <h2 class="text-sm font-semibold text-slate-600 uppercase mb-3">
+      Diseases &amp; Rules <span class="normal-case text-slate-400 font-normal">({{ diseases|length }} diseases)</span>
+    </h2>
+    {% for d in diseases %}
+    <div class="mb-4 last:mb-0">
+      <div class="font-medium text-slate-900">{{ d.label }} <span class="text-xs text-slate-400 font-mono">{{ d.id }}</span></div>
+      <div class="text-xs text-slate-500 mb-1.5">{{ d.treatment_note }}</div>
+      <div class="flex flex-wrap gap-1.5">
+        {% for r in rules_by_disease.get(d.id, []) %}
+        <span class="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded-md">
+          {{ symptom_labels.get(r.symptom, r.symptom) }} — {{ "%.2f"|format(r.weight) }}
+        </span>
+        {% else %}
+        <span class="text-xs text-slate-400 italic">No rules linked yet.</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-5">
+    <h2 class="text-sm font-semibold text-slate-600 uppercase mb-3">
+      Cases <span class="normal-case text-slate-400 font-normal">({{ consultations|length }} most recent)</span>
+    </h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left text-xs text-slate-400 uppercase border-b border-slate-200">
+            <th class="py-1.5 pr-4">patient</th>
+            <th class="py-1.5 pr-4">symptoms</th>
+            <th class="py-1.5 pr-4">top suggestion</th>
+            <th class="py-1.5">confidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in consultations %}
+          <tr class="border-b border-slate-100 last:border-0">
+            <td class="py-1.5 pr-4">
+              <a href="/consultations/{{ c.id }}/result" class="text-blue-600 hover:underline">{{ c.patient_name }}</a>
+            </td>
+            <td class="py-1.5 pr-4 text-slate-500">{{ c.symptoms|join(", ") }}</td>
+            <td class="py-1.5 pr-4">{{ c.top_disease_label }}</td>
+            <td class="py-1.5">{{ (c.top_confidence * 100)|round|int }}%</td>
+          </tr>
+          {% else %}
+          <tr><td class="py-1.5 text-slate-400 italic" colspan="4">No cases yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
